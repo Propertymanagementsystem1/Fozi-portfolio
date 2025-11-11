@@ -115,6 +115,20 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       event.preventDefault();
+      
+      // Check if file is DOCX - browsers can't display DOCX, so download it
+      if (pdfUrl.toLowerCase().endsWith('.docx')) {
+        // Create a temporary download link for DOCX files
+        const downloadLink = document.createElement('a');
+        downloadLink.href = pdfUrl;
+        downloadLink.download = pdfUrl.split('/').pop();
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+        return;
+      }
+
+      // For PDF files, open in modal
       const projectTitle =
         link.closest('.project-card')?.querySelector('h3')?.textContent?.trim() ||
         'Project Preview';
