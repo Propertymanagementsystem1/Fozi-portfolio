@@ -1,9 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
   const body = document.body;
-
-  /* ===========================
-     Navigation & Smooth Scroll
-     =========================== */
   const hamburger = document.querySelector('.hamburger');
   const navMenu = document.querySelector('.nav-menu');
   const navLinks = document.querySelectorAll('.nav-link');
@@ -69,10 +65,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   setActiveNavLink();
-
-  /* ===========================
-     Projects PDF Viewer
-     =========================== */
   const projectLinks = document.querySelectorAll('.project-link[data-pdf]');
   const pdfModal = document.getElementById('pdfModal');
   const pdfFrame = document.getElementById('pdfFrame');
@@ -115,10 +107,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       event.preventDefault();
-      
-      // Check if file is DOCX - browsers can't display DOCX, so download it
+  
       if (pdfUrl.toLowerCase().endsWith('.docx')) {
-        // Create a temporary download link for DOCX files
         const downloadLink = document.createElement('a');
         downloadLink.href = pdfUrl;
         downloadLink.download = pdfUrl.split('/').pop();
@@ -127,8 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.removeChild(downloadLink);
         return;
       }
-
-      // For PDF files, open in modal
       const projectTitle =
         link.closest('.project-card')?.querySelector('h3')?.textContent?.trim() ||
         'Project Preview';
@@ -150,12 +138,20 @@ document.addEventListener('DOMContentLoaded', () => {
       closePdfModal();
     }
   });
-
-  /* ===========================
-     Contact Form Feedback
-     =========================== */
   const contactForm = document.getElementById('contactForm');
   const formMessage = document.getElementById('formMessage');
+  const emailLink = document.getElementById('emailLink');
+  if (emailLink) {
+    const mailtoUrl = emailLink.getAttribute('href') || emailLink.href;
+
+    emailLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      alert('Opening your mail app to contact me!');
+      setTimeout(() => {
+        window.location.href = mailtoUrl;
+      }, 300);
+    });
+  }
 
   contactForm?.addEventListener('submit', (event) => {
     event.preventDefault();
