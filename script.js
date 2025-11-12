@@ -172,12 +172,24 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const name = (formData.get('name') || '').toString().trim();
+    const senderEmail = (formData.get('email') || '').toString().trim();
+    const subject = (formData.get('subject') || 'Portfolio Inquiry').toString().trim();
+    const message = (formData.get('message') || '').toString().trim();
+
+    const emailBody = `Hello Foziya,\n\n${message}\n\nSender: ${name}\nEmail: ${senderEmail}`;
+
+    const mailtoUrl = `mailto:foziyaendris1122@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+
     if (formMessage) {
-      formMessage.textContent = 'Thank you! Your message has been received.';
+      formMessage.textContent = 'Opening your email app so you can send the message.';
       formMessage.className = 'form-message success';
     }
 
-    contactForm.reset();
+    setTimeout(() => {
+      window.location.href = mailtoUrl;
+      contactForm.reset();
+    }, 200);
   });
 });
 
